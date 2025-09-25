@@ -1,0 +1,16 @@
+GET http://localhost:1337/health
+
+### GET tasks
+GET http://localhost:1337/v1/tasks
+
+### GET tasks by ID
+GET http://localhost:1337/v1/tasks/1
+
+### GET projects
+GET http://localhost:1337/v1/projects
+
+### GET projects by ID
+GET http://localhost:1337/v1/projects/1
+
+### GET project's tasks
+GET http://localhost:1337/v1/projects/1/tasks
