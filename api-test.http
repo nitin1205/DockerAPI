@@ -2,15 +2,23 @@ GET http://localhost:1337/health
 
 ### GET tasks
 GET http://localhost:1337/v1/tasks
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMTZjMTY1My03YjEzLTQ5YmQtOTQ5OS01MzAwN2VhZDAxMjYiLCJpYXQiOjE3NTg5MDM1MDIsImV4cCI6MTc1ODkwNzEwMiwiaXNzIjoiQVBJRG9ja2VyIn0.g-UV6SXn3qrh9MzDib4bvbqM8Yn6ZNvmoxLRPiL7P64
 
 ### GET tasks by ID
-GET http://localhost:1337/v1/tasks/1
+GET http://localhost:1337/v1/tasks/cmg0zsvxz0002uaqii6x6dalk
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMTZjMTY1My03YjEzLTQ5YmQtOTQ5OS01MzAwN2VhZDAxMjYiLCJpYXQiOjE3NTg5MDM1MDIsImV4cCI6MTc1ODkwNzEwMiwiaXNzIjoiQVBJRG9ja2VyIn0.g-UV6SXn3qrh9MzDib4bvbqM8Yn6ZNvmoxLRPiL7P64
+
 
 ### GET projects
 GET http://localhost:1337/v1/projects
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMTZjMTY1My03YjEzLTQ5YmQtOTQ5OS01MzAwN2VhZDAxMjYiLCJpYXQiOjE3NTg5MDM1MDIsImV4cCI6MTc1ODkwNzEwMiwiaXNzIjoiQVBJRG9ja2VyIn0.g-UV6SXn3qrh9MzDib4bvbqM8Yn6ZNvmoxLRPiL7P64
+
 
 ### GET projects by ID
-GET http://localhost:1337/v1/projects/1
+GET http://localhost:1337/v1/projects/cmg0zsvwj0000uaqi6wk7xeds
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMTZjMTY1My03YjEzLTQ5YmQtOTQ5OS01MzAwN2VhZDAxMjYiLCJpYXQiOjE3NTg5MDM1MDIsImV4cCI6MTc1ODkwNzEwMiwiaXNzIjoiQVBJRG9ja2VyIn0.g-UV6SXn3qrh9MzDib4bvbqM8Yn6ZNvmoxLRPiL7P64
+
 
 ### GET project's tasks
-GET http://localhost:1337/v1/projects/1/tasks
+GET http://localhost:1337/v1/projects/cmg0zsvwj0000uaqi6wk7xeds/tasks
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIyMTZjMTY1My03YjEzLTQ5YmQtOTQ5OS01MzAwN2VhZDAxMjYiLCJpYXQiOjE3NTg5MDM1MDIsImV4cCI6MTc1ODkwNzEwMiwiaXNzIjoiQVBJRG9ja2VyIn0.g-UV6SXn3qrh9MzDib4bvbqM8Yn6ZNvmoxLRPiL7P64

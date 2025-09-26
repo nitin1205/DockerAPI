@@ -1,18 +1,31 @@
 import { Request, Response, RequestHandler } from "express";
+
 import EntityNotFoundError from "../../../errors/EntityNotFoundError";
+import prisma from "../../../prisma-client";
 
 export const listTasks: RequestHandler = async (
   req: Request,
   res: Response
 ) => {
-  res.status(200).json([]);
+  const tasks = await prisma.task.findMany({
+    where: {
+      user_id: req.auth?.payload.sub,
+    },
+  });
+  res.status(200).json({ tasks });
 };
 
-export const getTasks: RequestHandler = (req: Request, res: Response) => {
-  throw new EntityNotFoundError({
-    message: "Task not found",
-    statusCode: 404,
-    code: "ERR_NF",
+export const getTasks: RequestHandler = async (req: Request, res: Response) => {
+  const task = await prisma.task.findUnique({
+    where: { id: req.params.id, user_id: req.auth?.payload.sub },
   });
-  res.status(200).json({ id: 1, name: "Task 1" });
+
+  if (!task) {
+    throw new EntityNotFoundError({
+      message: "Task not found",
+      statusCode: 404,
+      code: "ERR_NF",
+    });
+  }
+  res.status(200).json({ task });
 };

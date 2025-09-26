@@ -31,7 +31,14 @@ model Task {
 }
 
 model Project {
-  id String @id @default(cuid())
+  id          String   @id @default(cuid())
+  user_id     String   @db.VarChar(36)
+  name        String
+  description String?  @db.Text
+  created_at  DateTime @default(now())
+  update_at   DateTime @updatedAt
+  Task        Task[]
 
-  Task Task[]
+  @@index([user_id])
+  @@map("projects")
 }
