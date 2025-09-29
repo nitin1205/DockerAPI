@@ -1,38 +1,10 @@
-import { Request, Response, NextFunction } from "express";
-import jwt, { JwtPayload } from "jsonwebtoken";
+import { auth } from "express-oauth2-jwt-bearer";
 
-import AuthenticationError from "../errors/AuthenticationError";
-import config from "../config";
+import config from "@/config";
 
-const authenticateUser = (req: Request, res: Response, next: NextFunction) => {
-  const authHeader = req.headers.authorization;
-
-  if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    throw new AuthenticationError({
-      message: "Authorization header missing or malformed",
-      statusCode: 401,
-      code: "ERR_AUTH",
-    });
-  }
-
-  const token = authHeader.split(" ")[1];
-  console.log("fjfhlsdhfl");
-  console.log(config);
-
-  try {
-    const decoded = jwt.verify(token, config.appSecret);
-    console.log(decoded);
-    req.auth = { payload: decoded as JwtPayload, token };
-
-    next();
-  } catch (error) {
-    // console.log(error);
-    throw new AuthenticationError({
-      message: "You are not authorized to perform this operation",
-      statusCode: 403,
-      code: "ERR_AUTH",
-    });
-  }
-};
+const authenticateUser = auth({
+  audience: config.audience,
+  issuerBaseURL: config.issuerBaseUrl,
+});
 
 export default authenticateUser;

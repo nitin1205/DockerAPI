@@ -1,8 +1,10 @@
 import { NextFunction, Request, Response } from "express";
+import { UnauthorizedError } from "express-oauth2-jwt-bearer";
+import Joi from "joi";
 
-import config from "../config";
-import getErrorMessage from "../utils";
-import CustomError from "../errors/CustomError";
+import config from "@/config";
+import CustomError from "@/errors/CustomError";
+import getErrorMessage from "@/utils";
 
 export default function errorHandler(
   error: unknown,
@@ -15,6 +17,19 @@ export default function errorHandler(
     return;
   }
 
+  if (Joi.isError(error)) {
+    const validationError: ValidationError = {
+      error: {
+        message: "validation error",
+        code: "ERR_VALID",
+        errors: error.details.map((item) => ({
+          message: item.message,
+        })),
+      },
+    };
+    res.status(422).json(validationError);
+  }
+
   if (error instanceof CustomError) {
     res.status(error.statusCode).json({
       error: {
@@ -23,6 +38,16 @@ export default function errorHandler(
       },
     });
 
+    return;
+  }
+
+  if (error instanceof UnauthorizedError) {
+    res.status(error.statusCode).json({
+      error: {
+        message: error.message,
+        code: "code" in error ? error.code : "ERR_AUTH",
+      },
+    });
     return;
   }
 

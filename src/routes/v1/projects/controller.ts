@@ -1,7 +1,7 @@
 import { Request, Response, RequestHandler } from "express";
 
-import prisma from "../../../prisma-client";
-import EntityNotFoundError from "../../../errors/EntityNotFoundError";
+import prisma from "@/prisma-client";
+import EntityNotFoundError from "@errors/EntityNotFoundError";
 
 export const listProjects: RequestHandler = async (
   req: Request,

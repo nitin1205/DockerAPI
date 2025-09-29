@@ -1,12 +1,19 @@
 import { Request, Response, RequestHandler } from "express";
 
-import EntityNotFoundError from "../../../errors/EntityNotFoundError";
-import prisma from "../../../prisma-client";
+import logger from "@/logger";
+import prisma from "@/prisma-client";
+import EntityNotFoundError from "@errors/EntityNotFoundError";
 
 export const listTasks: RequestHandler = async (
   req: Request,
   res: Response
 ) => {
+  logger.debug("Requesting tasks");
+  logger
+    .child({
+      logMetadata: `User ${req.auth?.payload.sub}`,
+    })
+    .debug("is requesting tasks");
   const tasks = await prisma.task.findMany({
     where: {
       user_id: req.auth?.payload.sub,
@@ -27,5 +34,29 @@ export const getTasks: RequestHandler = async (req: Request, res: Response) => {
       code: "ERR_NF",
     });
   }
+  res.status(200).json({ task });
+};
+
+export const createTask = async (req: Request, res: Response) => {
+  const task = await prisma.task.create({
+    data: {
+      user_id: req.auth?.payload.sub as string,
+      ...req.body,
+    },
+  });
+
+  res.status(201).json({ task });
+};
+
+export const updateTask = async (req: Request, res: Response) => {
+  const task = await prisma.task.update({
+    where: {
+      id: req.params.id,
+    },
+    data: {
+      ...req.body,
+    },
+  });
+
   res.status(200).json({ task });
 };

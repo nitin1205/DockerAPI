@@ -1,7 +1,7 @@
 import { Router } from "express";
 
+import authenticateUser from "@/middleware/authenticate-user";
 import { getProject, listProjects, listProjectTasks } from "./controller";
-import authenticateUser from "../../../middleware/authenticate-user";
 
 const projects: Router = Router();
 
