@@ -155,7 +155,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "/media/shady/New Volume/APIDocker/prisma/generated/prisma",
+      "value": "/media/shady/New Volume/APIDocker/generated/prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -173,17 +173,16 @@ const config = {
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
-    "rootEnvPath": "../../../.env",
-    "schemaEnvPath": "../../../.env"
+    "rootEnvPath": null,
+    "schemaEnvPath": "../../.env"
   },
-  "relativePath": "../..",
+  "relativePath": "../../prisma",
   "clientVersion": "6.16.2",
   "engineVersion": "1c57fdcd7e44b29b9313256c76699e91c3ac3c43",
   "datasourceNames": [
     "db"
   ],
   "activeProvider": "mysql",
-  "postinstall": false,
   "inlineDatasources": {
     "db": {
       "url": {
@@ -192,8 +191,8 @@ const config = {
       }
     }
   },
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"./generated/prisma\"\n}\n\ndatasource db {\n  provider = \"mysql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel Task {\n  id           String    @id @default(cuid())\n  user_id      String    @db.VarChar(36)\n  project_id   String?\n  name         String\n  description  String?   @db.Text\n  due_date     DateTime? @db.Date\n  completed_on DateTime? @db.DateTime()\n  created_at   DateTime  @default(now())\n  UPDATE_at    DateTime  @updatedAt\n  project      Project?  @relation(fields: [project_id], references: [id])\n\n  @@index([user_id])\n  @@map(\"tasks\")\n}\n\nmodel Project {\n  id          String   @id @default(cuid())\n  user_id     String   @db.VarChar(36)\n  name        String\n  description String?  @db.Text\n  created_at  DateTime @default(now())\n  update_at   DateTime @updatedAt\n  Task        Task[]\n\n  @@index([user_id])\n  @@map(\"projects\")\n}\n",
-  "inlineSchemaHash": "aa724a964235638201abc52b2356851ddb460e19705565f669ae2a340eb4828a",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\n// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?\n// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"../generated/prisma\"\n}\n\ndatasource db {\n  provider = \"mysql\"\n  url      = env(\"DATABASE_URL\")\n}\n\nmodel Task {\n  id           String    @id @default(cuid())\n  user_id      String    @db.VarChar(36)\n  project_id   String?\n  name         String\n  description  String?   @db.Text\n  due_date     DateTime? @db.Date\n  completed_on DateTime? @db.DateTime()\n  created_at   DateTime  @default(now())\n  UPDATE_at    DateTime  @updatedAt\n  project      Project?  @relation(fields: [project_id], references: [id])\n\n  @@index([user_id])\n  @@map(\"tasks\")\n}\n\nmodel Project {\n  id          String   @id @default(cuid())\n  user_id     String   @db.VarChar(36)\n  name        String\n  description String?  @db.Text\n  created_at  DateTime @default(now())\n  update_at   DateTime @updatedAt\n  Task        Task[]\n\n  @@index([user_id])\n  @@map(\"projects\")\n}\n",
+  "inlineSchemaHash": "5abcc80d1f5b06e8b61216151dca85a8971d3729697a686f82265733bea9e05a",
   "copyEngine": true
 }
 
@@ -202,8 +201,8 @@ const fs = require('fs')
 config.dirname = __dirname
 if (!fs.existsSync(path.join(__dirname, 'schema.prisma'))) {
   const alternativePaths = [
-    "prisma/generated/prisma",
     "generated/prisma",
+    "prisma",
   ]
   
   const alternativePath = alternativePaths.find((altPath) => {
@@ -233,7 +232,7 @@ Object.assign(exports, Prisma)
 
 // file annotations for bundling tools to include these files
 path.join(__dirname, "libquery_engine-debian-openssl-1.1.x.so.node");
-path.join(process.cwd(), "prisma/generated/prisma/libquery_engine-debian-openssl-1.1.x.so.node")
+path.join(process.cwd(), "generated/prisma/libquery_engine-debian-openssl-1.1.x.so.node")
 // file annotations for bundling tools to include these files
 path.join(__dirname, "schema.prisma");
-path.join(process.cwd(), "prisma/generated/prisma/schema.prisma")
+path.join(process.cwd(), "generated/prisma/schema.prisma")

@@ -7,7 +7,7 @@ function capitalize(word: string) {
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
-const userIds = ["google-oauth2|117977207692683834077"];
+const userIds = ["google-oauth2|112708223692529132516"];
 
 async function main() {
   for (const userId of userIds) {
