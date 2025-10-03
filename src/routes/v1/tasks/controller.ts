@@ -1,23 +1,44 @@
 import { Request, Response, RequestHandler } from "express";
 
 import { repository } from "@/data/repositories";
-import { getPaginationParameters } from "@/utils";
+import { encodeBase64, getPaginationParameters } from "@/utils";
 
 export const listTasks: RequestHandler = async (
   req: Request,
   res: Response
 ) => {
-  const { page, perPage, limit, offset } = getPaginationParameters(req);
+  // const { page, perPage, limit, offset } = getPaginationParameters(req);
+  // const result = await repository.listTasks(
+  //   { limit, offset },
+  //   req.auth?.payload.sub
+  // );
+  // res.status(200).json({
+  //   tasks: result.tasks,
+  //   page,
+  //   per_page: perPage,
+  //   total_Page: Math.ceil(result.totalCount / perPage),
+  //   totalConut: result.totalCount,
+  // });
+
+  const { limit, nextCursor, prevCursor } = getPaginationParameters(req);
+
   const result = await repository.listTasks(
-    { limit, offset },
+    {
+      limit,
+      nextCursor,
+      prevCursor,
+    },
     req.auth?.payload.sub
   );
+
   res.status(200).json({
     tasks: result.tasks,
-    page,
-    per_page: perPage,
-    total_Page: Math.ceil(result.totalCount / perPage),
-    totalConut: result.totalCount,
+    nextCursor: result.nextCursor
+      ? encodeBase64(result.nextCursor.toISOString())
+      : null,
+    prevCursor: result.prevCursor
+      ? encodeBase64(result.prevCursor.toISOString())
+      : null,
   });
 };
 

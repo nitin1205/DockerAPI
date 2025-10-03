@@ -17,9 +17,10 @@ export interface IProject {
   created_at: Date;
 }
 
-interface IQueryParameters {
+export interface IQueryParameters {
   limit?: number;
-  offset?: number;
+  nextCursor?: string;
+  prevCursor?: string;
 }
 
 export interface ITaskQueryParameters extends IQueryParameters {
@@ -28,14 +29,26 @@ export interface ITaskQueryParameters extends IQueryParameters {
 
 export interface IProjectQueryParameters extends IQueryParameters {}
 
+// export interface ITaskQueryResult {
+//   tasks: ITask[];
+//   totalCount: number;
+// }
+
+// export interface IProjectQueryResult {
+//   projects: IProject[];
+//   totalCount: number;
+// }
+
 export interface ITaskQueryResult {
   tasks: ITask[];
-  totalCount: number;
+  nextCursor: Date | null;
+  prevCursor: Date | null;
 }
 
 export interface IProjectQueryResult {
   projects: IProject[];
-  totalCount: number;
+  nextCursor: Date | null;
+  prevCursor: Date | null;
 }
 
 export interface ITaskRepository {
